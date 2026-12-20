@@ -13,8 +13,9 @@ export default class StateBar {
       this.valueUnitContainer = DOM.create("div").append(this.value).append(this.unit).appendTo(this.textContainer);
       this.spacer = DOM.create("div").setStyle({ flexGrow: "1" }).appendTo(this.textContainer);
       this.infoText = DOM.create("t.stateBarInfoText").appendTo(this.textContainer);
-      this.barOuter = DOM.create("div.stateBarOuter").appendTo(this.container);
-      this.barInner = DOM.create("div.stateBarInner.reflection").appendTo(this.container);
+      this.outerBar = DOM.create("div.stateBarOuter").appendTo(this.container);
+      this.innerBar = DOM.create("div.stateBarInner.reflection").appendTo(this.container);
+      this.markers = [];
    }
    center() {
       this.container.setStyle({ alignItems: "center" });
@@ -43,10 +44,10 @@ export default class StateBar {
    }
    setColor(color) {
       this.color = color;
-      this.barOuter.setStyle({
+      this.outerBar.setStyle({
          backgroundColor: `rgb(${color.r}, ${color.g}, ${color.b})`,
       });
-      this.barInner.setStyle({
+      this.innerBar.setStyle({
          backgroundColor: `rgba(${color.r}, ${color.g}, ${color.b}, 1)`,
          boxShadow: `0px 2px 10px rgba(${color.r}, ${color.g}, ${color.b}, 0.3)`,
       });
@@ -67,7 +68,7 @@ export default class StateBar {
       this.val = val;
       let ratio = Math.min((val / this.maxValue) * 100, 100);
       if (ratio < 0) ratio = 0;
-      this.barInner.setStyle({
+      this.innerBar.setStyle({
          width: ratio + "%",
       });
       if (this.iconModeEnabled) {
@@ -80,13 +81,20 @@ export default class StateBar {
    setValueText(text) {
       this.value.setText(text);
    }
-   addMarker(val) {
-      const marker = DOM.create("div.marker")
-         .setStyle({ backgroundColor: `rgba(${this.color.r * 0.7}, ${this.color.g * 0.7}, ${this.color.b * 0.7}, 1)` })
-         .appendTo(this.container);
-      let ratio = Math.min((val / this.maxValue) * 100, 100);
-      marker.setStyle({
-         left: ratio + "%",
-      });
+   setMarkers(vals) {
+      for (let marker of this.markers) {
+         marker.remove();
+      }
+      this.markers = [];
+      for (let val of vals) {
+         const marker = DOM.create("div.marker");
+         marker.setStyle({ backgroundColor: `rgba(${this.color.r * 0.8}, ${this.color.g * 0.8}, ${this.color.b * 0.8}, 1)` });
+         let ratio = Math.min((val / this.maxValue) * 100, 100);
+         marker.setStyle({
+            left: ratio + "%",
+         });
+         marker.appendTo(this.container);
+         this.markers.push(marker);
+      }
    }
 }

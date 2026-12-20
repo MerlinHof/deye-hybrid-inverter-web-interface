@@ -211,6 +211,14 @@ export default class DOM {
    getFirstElement() {
       return this.elems[0];
    }
+   remove() {
+      this.forEvery((elem) => {
+         if (elem.parentNode) {
+            elem.parentNode.removeChild(elem);
+         }
+      });
+      return this;
+   }
    static decodeHtmlEntities(str) {
       if (typeof str !== "string" || str.length === 0) {
          return str;

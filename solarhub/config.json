@@ -1,8 +1,8 @@
 {
    "battery": {
       "capacity": 14336,
-      "discharge": { "limit": 0.05, "register": 109, "maxCurrent": 180 },
-      "charge": { "limit": 0.95, "register": 108, "maxCurrent": 180 }
+      "discharge": { "limit": 0.1, "register": 109, "maxCurrent": 180 },
+      "charge": { "limit": 0.98, "register": 108, "maxCurrent": 180 }
    },
    "telegram": {
       "enabled": false,
@@ -35,7 +35,7 @@
    },
    "costPerKwh": 0.35,
    "earningsPerKwh": 0.0803,
-   "totalSystemCost": 11500,
+   "totalSystemCost": 12000,
    "location": {
       "lat": 47.858,
       "lon": 12.137
